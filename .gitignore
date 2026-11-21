@@ -1,0 +1,9 @@
+# Java
+bin/
+*.class
+
+# VS Code
+.vscode/
+
+# Temporários
+*.log
