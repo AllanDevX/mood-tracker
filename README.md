@@ -1,18 +1,46 @@
-## Getting Started
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+# Mood Tracker
 
-## Folder Structure
+Mood Tracker é uma aplicação de console desenvolvida em Java que permite registrar e gerenciar estados de humor ao longo do tempo.
 
-The workspace contains two folders by default, where:
+Cada registro contém o nome do humor, data, horário e notas pessoais.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## Funcionalidades
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+- Registrar novos humores.
+- Consultar registros.
+- Editar notas dos registros.
+- Excluir registros.
+- Pesquisar humores.
+- Armazenar registros em arquivo de texto.
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+## Tecnologias utilizadas
 
-## Dependency Management
+- Java
+- Programação Orientada a Objetos (POO)
+- Collections
+- LocalDate e LocalTime
+- File I/O
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## Estrutura do projeto
+
+
+MoodTracker/
+└── src/
+    └── main/
+        └── java/
+            └── com/
+                └── allan/
+                    └── moodtracker/
+                        ├── model/
+                        │   └── Mood.java
+                        └── MoodTracker.java
+
+
+## Objetivo
+
+Projeto desenvolvido como prática de Programação Orientada a Objetos em Java, com foco em organização de código, manipulação de coleções e persistência de dados.
+
+## Autor
+
+Allan Richard
