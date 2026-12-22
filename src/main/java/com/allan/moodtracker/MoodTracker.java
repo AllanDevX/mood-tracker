@@ -144,7 +144,6 @@ public class MoodTracker {
                 System.out.println("Qual é a nova anotacao do humor? ");
                 anotacaoHumor = scanner.nextLine();
                 m.setNotes(anotacaoHumor);
-                System.out.println(m);
                 break;
             }
         }
