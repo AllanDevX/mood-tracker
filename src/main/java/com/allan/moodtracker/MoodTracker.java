@@ -26,14 +26,14 @@ public class MoodTracker {
                     try {
                         adicionarHumor(scanner, moodList);
                     } catch (IllegalStateException e) {
-                        System.out.println("Por favor quando for adicionar o humor use datas e horas diferentes!");
+                        System.err.println("Por favor quando for adicionar o humor use datas e horas diferentes!");
                     }
                     break;
                 case "d":
                     System.out.println("Excluir um humor");
                     break;
                 case "e":
-                    System.out.println("Editar notas de humor");
+                    editarNotas(scanner, moodList);
                     break;
                 case "s":
                     System.out.println("Pesquisar por humor");
@@ -73,7 +73,7 @@ public class MoodTracker {
                 date = LocalDate.parse(dataRegistro, formatador);
 
             } catch (DateTimeParseException e) {
-                System.out.println("Entrada invalida! Tente novamente.");
+                System.err.println("Entrada invalida! Tente novamente.");
             }
         }
         System.out.println("Sucesso! Data registrada: " + date.format(formatador));
@@ -87,7 +87,7 @@ public class MoodTracker {
             try {
                 hora = LocalTime.parse(horaRegistro, formatadorDeHoras);
             } catch (DateTimeParseException e) {
-                System.out.println("Horario invalido! Tente novamente (ex: 09:30 ou 14:30).");
+                System.err.println("Horario invalido! Tente novamente (ex: 09:30 ou 14:30).");
             }
         }
 
@@ -103,5 +103,55 @@ public class MoodTracker {
 
         moodList.add(mood);
         System.out.println("Humor adicionado com sucesso");
+    }
+
+    public static void editarNotas(Scanner scanner, ArrayList<Mood> moodList) {
+        System.out.println("Poderia me informar o humor que foi registrado?  ");
+        String nomeDoHumor = scanner.nextLine();
+        DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        LocalDate date = null;
+
+        while (date == null) {
+            System.out.println("Poderia me informar a data do registro? (dd/MM/yyyy)");
+            String dataRegistro = scanner.nextLine();
+            try {
+                date = LocalDate.parse(dataRegistro, formatador);
+
+            } catch (DateTimeParseException e) {
+                System.err.println("Entrada invalida! Tente novamente.");
+            }
+        }
+        System.out.println("Data de registro encontrada : " + date.format(formatador));
+
+        DateTimeFormatter formatadorDeHoras = DateTimeFormatter.ofPattern("HH:mm");
+        LocalTime hora = null;
+
+        while (hora == null) {
+            System.out.println("Poderia me informar a hora do registro?  (HH:mm)");
+            String horaRegistro = scanner.nextLine();
+            try {
+                hora = LocalTime.parse(horaRegistro, formatadorDeHoras);
+            } catch (DateTimeParseException e) {
+                System.err.println("Horario invalido! Tente novamente (ex: 09:30 ou 14:30).");
+            }
+        }
+        boolean humorEncontrado = false;
+        String anotacaoHumor;
+        for (Mood m : moodList) {
+            if (m.getName().equalsIgnoreCase(nomeDoHumor) && m.getDate().equals(date) && m.getTime().equals(hora)) {
+                humorEncontrado = true;
+                System.out.println("Achei");
+                System.out.println("Qual é a nova anotacao do humor? ");
+                anotacaoHumor = scanner.nextLine();
+                m.setNotes(anotacaoHumor);
+                System.out.println(m);
+                break;
+            }
+        }
+
+        if (!humorEncontrado) {
+            System.out.println("Não achei");
+        }
+        
     }
 }
